@@ -55,18 +55,18 @@ class _AccueilState extends State<Accueil> {
           ],
         ),
       ),
-      floatingActionButton: _buildBoutonActionFlottant(),
+      // floatingActionButton: _buildBoutonActionFlottant(),
       bottomNavigationBar: _buildBarreNavigationBas(),
     );
   }
 
   Widget _buildEntete() {
     return Padding(
-      padding: EdgeInsets.all(20),
+      padding: EdgeInsets.all(10),
       child: Column(
         children: [
           _buildConteneurSalutation(jean),
-          SizedBox(height: 20),
+          SizedBox(height: 16),
           _buildBarreDeRecherche(),
         ],
       ),
@@ -76,7 +76,7 @@ class _AccueilState extends State<Accueil> {
   Widget _buildConteneurSalutation(Utilisateur user) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(20),
+      padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: Color(0xFFe6e7ee),
         borderRadius: BorderRadius.circular(20),
@@ -100,7 +100,7 @@ class _AccueilState extends State<Accueil> {
             'Bonjour,',
             style: TextStyle(
               color: Color(0xFF2d3748),
-              fontSize: 18,
+              fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -112,7 +112,7 @@ class _AccueilState extends State<Accueil> {
             child: Text(
               'Kouadio Jean',
               style: TextStyle(
-                fontSize: 26,
+                fontSize: 22,
                 fontWeight: FontWeight.w800,
                 color: Colors.white,
               ),
@@ -147,14 +147,14 @@ class _AccueilState extends State<Accueil> {
             child: TextField(
               decoration: InputDecoration(
                 hintText: 'Que recherchez-vous ?',
-                hintStyle: TextStyle(color: Color(0xFFa0aec0), fontSize: 16),
+                hintStyle: TextStyle(color: Color(0xFFa0aec0), fontSize: 14),
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.symmetric(
                   horizontal: 20,
                   vertical: 18,
                 ),
               ),
-              style: TextStyle(color: Color(0xFF2d3748), fontSize: 16),
+              style: TextStyle(color: Color(0xFF2d3748), fontSize: 14),
             ),
           ),
           Container(
@@ -182,7 +182,7 @@ class _AccueilState extends State<Accueil> {
                 ),
               ],
             ),
-            child: Icon(Icons.search, color: Colors.white, size: 16),
+            child: Icon(Icons.search, color: Colors.white, size: 14),
           ),
         ],
       ),
@@ -198,9 +198,9 @@ class _AccueilState extends State<Accueil> {
     ];
 
     return Padding(
-      padding: EdgeInsets.all(20),
+      padding: EdgeInsets.all(10),
       child: Container(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: Color(0xFFe6e7ee),
           borderRadius: BorderRadius.circular(20),
@@ -219,21 +219,21 @@ class _AccueilState extends State<Accueil> {
         ),
         child: Row(
           children: actionsRapides
-              .map((action) => Expanded(child: _buildActionRapide(action)))
+              .map((action) => Expanded(child: _buildCarteActionRapide(action)))
               .toList(),
         ),
       ),
     );
   }
 
-  Widget _buildActionRapide(Map<String, dynamic> action) {
+  Widget _buildCarteActionRapide(Map<String, dynamic> action) {
     return GestureDetector(
       onTap: () {
         // Logique action rapide
       },
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 4),
-        padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+        padding: EdgeInsets.symmetric(vertical: 10, horizontal: 8),
         decoration: BoxDecoration(
           color: Color(0xFFe6e7ee),
           borderRadius: BorderRadius.circular(15),
@@ -256,16 +256,17 @@ class _AccueilState extends State<Accueil> {
             Icon(action['icon'], color: Config.colors.couleurbleu, size: 18),
             SizedBox(height: 6),
             Flexible(
-              child: Text(
-                action['text'],
-                style: TextStyle(
-                  color: Color(0xFF2d3748),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  action['text'],
+                  style: TextStyle(
+                    color: Color(0xFF2d3748),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
             ),
           ],
@@ -283,7 +284,7 @@ class _AccueilState extends State<Accueil> {
     ];
 
     return Padding(
-      padding: EdgeInsets.all(20),
+      padding: EdgeInsets.all(10),
       child: Column(
         children: [
           Text(
@@ -296,7 +297,7 @@ class _AccueilState extends State<Accueil> {
           ),
           SizedBox(height: 20),
           Container(
-            padding: EdgeInsets.all(20),
+            padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: Color(0xFFe6e7ee),
               borderRadius: BorderRadius.circular(25),
@@ -339,7 +340,7 @@ class _AccueilState extends State<Accueil> {
         // Navigation catégorie
       },
       child: Container(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: Color(0xFFe6e7ee),
           borderRadius: BorderRadius.circular(20),
@@ -387,17 +388,31 @@ class _AccueilState extends State<Accueil> {
               child: Icon(categorie['icon'], color: Colors.white, size: 22),
             ),
             SizedBox(height: 12),
+            // Flexible(
+            //   child: Text(
+            //     categorie['name'],
+            //     style: TextStyle(
+            //       color: Color(0xFF2d3748),
+            //       fontSize: 13,
+            //       fontWeight: FontWeight.w700,
+            //     ),
+            //     textAlign: TextAlign.center,
+            //     maxLines: 1,
+            //     overflow: TextOverflow.ellipsis,
+            //   ),
+            // ),
             Flexible(
-              child: Text(
-                categorie['name'],
-                style: TextStyle(
-                  color: Color(0xFF2d3748),
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  categorie['name'],
+                  style: TextStyle(
+                    color: Color(0xFF2d3748),
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
             ),
           ],
@@ -429,7 +444,7 @@ class _AccueilState extends State<Accueil> {
     ];
 
     return Padding(
-      padding: EdgeInsets.all(20),
+      padding: EdgeInsets.all(10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -620,11 +635,7 @@ class _AccueilState extends State<Accueil> {
     );
   }
 
-  Widget _buildElementNavigation(
-    IconData icone,
-    String libelle,
-    int index,
-  ) {
+  Widget _buildElementNavigation(IconData icone, String libelle, int index) {
     return GestureDetector(
       onTap: () {
         setState(() {
